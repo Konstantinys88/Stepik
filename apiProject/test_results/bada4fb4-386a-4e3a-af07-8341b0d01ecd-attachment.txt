@@ -1,0 +1,33 @@
+Метод POST
+https://rahulshettyacademy.com/maps/api/place/add/json?key=qaclick123
+{"status":"OK","place_id":"39c65dba888de4df461eef103ea668ce","scope":"APP","reference":"da496e108f093561aa32606c4372594fda496e108f093561aa32606c4372594f","id":"da496e108f093561aa32606c4372594f"}
+Успешно: Status code 200
+Все поля присутствуют
+status: верен!
+Метод GET
+https://rahulshettyacademy.com/maps/api/place/get/json?key=qaclick123&place_id=39c65dba888de4df461eef103ea668ce
+{"location":{"latitude":"-38.383494","longitude":"33.427362"},"accuracy":"50","name":"Frontline house","phone_number":"(+91) 983 893 3937","address":"29, side layout, cohen 09","types":"shoe park,shop","website":"test","language":"French-IN"}
+Успешно: Status code 200
+Все поля присутствуют
+phone_number: верен!
+Метод PUT
+https://rahulshettyacademy.com/maps/api/place/update/json?key=qaclick123
+{"msg":"Address successfully updated"}
+Успешно: Status code 200
+Все поля присутствуют
+Метод GET PUT
+https://rahulshettyacademy.com/maps/api/place/get/json?key=qaclick123&place_id=39c65dba888de4df461eef103ea668ce
+{"location":{"latitude":"-38.383494","longitude":"33.427362"},"accuracy":"50","name":"Frontline house","phone_number":"(+91) 983 893 3937","address":"Moscow","types":"shoe park,shop","website":"test","language":"French-IN"}
+Успешно: Status code 200
+Метод DELETE
+/maps/api/place/delete/json
+{"status":"OK"}
+Успешно: Status code 200
+Все поля присутствуют
+status: верен!
+Метод GET DEL
+https://rahulshettyacademy.com/maps/api/place/get/json?key=qaclick123&place_id=39c65dba888de4df461eef103ea668ce
+{"msg":"Get operation failed, looks like place_id  doesn't exists"}
+Успешно: Status code 404
+msg: верен!
+Тестирование прошло успешно

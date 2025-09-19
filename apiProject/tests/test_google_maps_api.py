@@ -1,11 +1,16 @@
 from requests import Response
+import allure
+
 from utils.checking import Checking
 from utils.api import GoogleMapsApi
 import json
 
+
 """Создание изменение и удаление новой локации"""
+@allure.epic("Yesy create place")
 class TestCreatePlace():
 
+    @allure.description('Test create, update, delete new place')
     def test_create_new_place(self):
 
         print('Метод POST')

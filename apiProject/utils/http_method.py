@@ -1,4 +1,6 @@
 import requests
+from utils.login import Logger
+import allure
 
 """Список HTTP методов"""
 
@@ -8,20 +10,32 @@ class HttpMethod():
 
     @staticmethod
     def get(url):
-        result = requests.get(url, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
-        return result
+        with allure.step('GET'):
+            Logger.add_request(url, method="GET")
+            result = requests.get(url, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
+            Logger.add_response(result)
+            return result
     
     @staticmethod
     def post(url, body):
-        result = requests.post(url, json=body, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
-        return result
-    
+        with allure.step('POST'):
+            Logger.add_request(url, method="GET")
+            result = requests.post(url, json=body, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
+            Logger.add_response(result)
+            return result
+        
     @staticmethod
     def put(url, body):
-        result = requests.put(url, json=body, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
-        return result    
+        with allure.step('PUT'):
+            Logger.add_request(url, method="GET")
+            result = requests.put(url, json=body, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
+            Logger.add_response(result)
+            return result    
     
     @staticmethod
     def delete(url, body):
-        result = requests.delete(url, json=body, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
-        return result        
+        with allure.step('DEL'):
+            Logger.add_request(url, method="GET")
+            result = requests.delete(url, json=body, headers=HttpMethod.headers, cookies=HttpMethod.cookie)
+            Logger.add_response(result)
+            return result        
